@@ -1,4 +1,5 @@
 function getComputerChoice() {
+
     const rand = 3*Math.random();
     let computerChoice;
     if (rand<=1){
@@ -9,21 +10,25 @@ function getComputerChoice() {
         computerChoice = "Scissors";
     }
     return computerChoice;
+    
 }
 
 
 function getHumanChoice() {
+
     let humanChoice = prompt('Rock, Paper or Scissors?');
     /* Make case-insensitive
     Convert first letter to upper case,
     other letters to lower case */
     humanChoice = humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1).toLowerCase();
     return humanChoice;
+
 }
 
 function playGame() {
         
     function playRound(humanChoice, computerChoice){
+
         /* 
             Nine cases:
             Rock -> Scissors
@@ -38,6 +43,7 @@ function playGame() {
             Scissors <-> Paper
             Paper <-> Rock
         */
+
         let whoWins;
 
         if (humanChoice==computerChoice) {
@@ -69,6 +75,7 @@ function playGame() {
         } else if (whoWins=="draw") {
             console.log(`It's a draw of ${humanChoice}!`);
         }
+
     }
 
     let humanScore = 0;
@@ -84,6 +91,3 @@ function playGame() {
 }
 
 playGame()
-
-
-
