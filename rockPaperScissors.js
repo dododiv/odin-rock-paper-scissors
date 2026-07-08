@@ -77,7 +77,7 @@ function playGame() {
     for (let round=0; round<5; round++){
         let humanChoice = getHumanChoice();
         let computerChoice = getComputerChoice();
-        playRound();
+        playRound(humanChoice,computerChoice);
         console.log(`Human ${humanScore} - Computer ${computerScore}`);
     }
 
