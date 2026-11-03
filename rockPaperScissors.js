@@ -1,3 +1,42 @@
+/*
+    UI interactions
+*/
+
+function setAnnouncement(whoWins, humanChoice, computerChoice){
+
+    let announcement;
+    if (whoWins=="human"){
+        announcement = `You win! ${humanChoice} beats ${computerChoice}`;
+    } else if (whoWins=="computer") {
+        announcement = `You lose! ${computerChoice} beats ${humanChoice}`;
+    } else if (whoWins=="draw") {
+        announcement = `It\'s a draw of ${humanChoice}!`;
+    }
+    divAnnouncements.innerText = announcement;
+}
+
+function resetAnnouncement(){
+    divAnnouncements.innerText = "New game!";
+}
+
+function setScoreDisplay(){
+    spanHumanScore.innerText = `Human: ${humanScore}`;
+    spanComputerScore.innerText = `Computer: ${computerScore}`;
+}
+
+/*
+    Game logic
+*/
+
+let humanChoice;
+let humanScore = 0;
+let computerScore = 0;
+
+function resetGame(){
+    humanScore = 0;
+    computerScore = 0;
+}
+
 function getComputerChoice() {
 
     const rand = 3*Math.random();
@@ -9,33 +48,8 @@ function getComputerChoice() {
     } else {
         computerChoice = "Scissors";
     }
-    console.log('hre');
     return computerChoice;
-    
 }
-
-function getHumanChoice() {
-
-    let humanChoice = prompt('Rock, Paper or Scissors?');
-    /* Make case-insensitive
-    Convert first letter to upper case,
-    other letters to lower case */
-    humanChoice = humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1).toLowerCase();
-    return humanChoice;
-
-}
-
-function setAnnouncement(whoWins){
-    divAnnouncements.innerText = "";
-}
-
-function setScoreDisplay(){
-
-}
-
-let humanChoice;
-let humanScore = 0;
-let computerScore = 0;
 
 function playRound(humanChoice, computerChoice){
 
@@ -58,32 +72,44 @@ function playRound(humanChoice, computerChoice){
 
     if (humanChoice==computerChoice) {
         whoWins="draw";
-    } else if (humanChoice=="Rock" & computerChoice=="Scissors") {
+    } else if (humanChoice=="Rock" && computerChoice=="Scissors") {
         humanScore++;
         whoWins="human";
-    } else if (humanChoice=="Scissors" & computerChoice=="Paper") {
+    } else if (humanChoice=="Scissors" && computerChoice=="Paper") {
         humanScore++;
         whoWins="human";
-    } else if (humanChoice=="Paper" & computerChoice=="Rock") {
+    } else if (humanChoice=="Paper" && computerChoice=="Rock") {
         humanScore++;
         whoWins="human"
-    } else if (humanChoice=="Rock" & computerChoice=="Paper") {
+    } else if (humanChoice=="Rock" && computerChoice=="Paper") {
         computerScore++;
         whoWins="computer";
-    } else if (humanChoice=="Scissors" & computerChoice=="Rock") {
+    } else if (humanChoice=="Scissors" && computerChoice=="Rock") {
         computerScore++;
         whoWins="computer";
-    } else if (humanChoice=="Paper" & computerChoice=="Scissors") {
+    } else if (humanChoice=="Paper" && computerChoice=="Scissors") {
         computerScore++;
         whoWins="computer";
     }
 
-    setAnnouncement(whoWins);
+    setAnnouncement(whoWins, humanChoice, computerChoice);
     setScoreDisplay();
 
+    if( humanScore==5 || computerScore==5 ){
+        if(whoWins=="human"){
+            alert("You win!");
+        } else if (whoWins=="computer") {
+            alert("Computer wins!");
+        }
+        resetGame();
+        resetAnnouncement()
+    }
+    
 }
 
-// Button event handling
+/*
+    DOM interactions
+*/
 
 const btnRock = document.querySelector("#rock") ;
 const btnPaper = document.querySelector("#paper"); 
@@ -95,4 +121,15 @@ btnScissors.addEventListener("click", () => {playRound('Scissors',getComputerCho
 
 // Announcement
 
-const divAnnouncements = document.querySelector("#announcements");
+const divAnnouncements = document.querySelector("p");
+
+// Score display
+const spanHumanScore = document.querySelector("#human-score");
+const spanComputerScore = document.querySelector("#computer-score");
+
+/*
+    Initializing game
+*/
+resetGame();
+setScoreDisplay();
+resetAnnouncement();
