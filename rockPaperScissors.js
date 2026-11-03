@@ -9,10 +9,10 @@ function getComputerChoice() {
     } else {
         computerChoice = "Scissors";
     }
+    console.log('hre');
     return computerChoice;
     
 }
-
 
 function getHumanChoice() {
 
@@ -25,69 +25,74 @@ function getHumanChoice() {
 
 }
 
-function playGame() {
-        
-    function playRound(humanChoice, computerChoice){
+function setAnnouncement(whoWins){
+    divAnnouncements.innerText = "";
+}
 
-        /* 
-            Nine cases:
-            Rock -> Scissors
-            Scissors -> Paper
-            Paper -> Rock
-
-            Scissors <- Rock
-            Rock <- Paper
-            Paper <- Scissors
-
-            Rock <-> Rock
-            Scissors <-> Paper
-            Paper <-> Rock
-        */
-
-        let whoWins;
-
-        if (humanChoice==computerChoice) {
-            whoWins="draw";
-        } else if (humanChoice=="Rock" & computerChoice=="Scissors") {
-            humanScore++;
-            whoWins="human";
-        } else if (humanChoice=="Scissors" & computerChoice=="Paper") {
-            humanScore++;
-            whoWins="human";
-        } else if (humanChoice=="Paper" & computerChoice=="Rock") {
-            humanScore++;
-            whoWins="human"
-        } else if (humanChoice=="Rock" & computerChoice=="Paper") {
-            computerScore++;
-            whoWins="computer";
-        } else if (humanChoice=="Scissors" & computerChoice=="Rock") {
-            computerScore++;
-            whoWins="computer";
-        } else if (humanChoice=="Paper" & computerChoice=="Scissors") {
-            computerScore++;
-            whoWins="computer";
-        }
-
-        if (whoWins=="human"){
-            console.log(`You win! ${humanChoice} beats ${computerChoice}`);
-        } else if (whoWins=="computer") {
-            console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
-        } else if (whoWins=="draw") {
-            console.log(`It's a draw of ${humanChoice}!`);
-        }
-
-    }
-
-    let humanScore = 0;
-    let computerScore = 0;
-
-    for (let round=0; round<5; round++){
-        let humanChoice = getHumanChoice();
-        let computerChoice = getComputerChoice();
-        playRound(humanChoice,computerChoice);
-        console.log(`Human ${humanScore} - Computer ${computerScore}`);
-    }
+function setScoreDisplay(){
 
 }
 
-playGame()
+let humanChoice;
+let humanScore = 0;
+let computerScore = 0;
+
+function playRound(humanChoice, computerChoice){
+
+    /* 
+        Nine cases:
+        Rock -> Scissors
+        Scissors -> Paper
+        Paper -> Rock
+
+        Scissors <- Rock
+        Rock <- Paper
+        Paper <- Scissors
+
+        Rock <-> Rock
+        Scissors <-> Paper
+        Paper <-> Rock
+    */
+
+    let whoWins;
+
+    if (humanChoice==computerChoice) {
+        whoWins="draw";
+    } else if (humanChoice=="Rock" & computerChoice=="Scissors") {
+        humanScore++;
+        whoWins="human";
+    } else if (humanChoice=="Scissors" & computerChoice=="Paper") {
+        humanScore++;
+        whoWins="human";
+    } else if (humanChoice=="Paper" & computerChoice=="Rock") {
+        humanScore++;
+        whoWins="human"
+    } else if (humanChoice=="Rock" & computerChoice=="Paper") {
+        computerScore++;
+        whoWins="computer";
+    } else if (humanChoice=="Scissors" & computerChoice=="Rock") {
+        computerScore++;
+        whoWins="computer";
+    } else if (humanChoice=="Paper" & computerChoice=="Scissors") {
+        computerScore++;
+        whoWins="computer";
+    }
+
+    setAnnouncement(whoWins);
+    setScoreDisplay();
+
+}
+
+// Button event handling
+
+const btnRock = document.querySelector("#rock") ;
+const btnPaper = document.querySelector("#paper"); 
+const btnScissors = document.querySelector("#scissors"); 
+
+btnRock.addEventListener("click", () => {playRound('Rock',getComputerChoice())});
+btnPaper.addEventListener("click", () => {playRound('Paper',getComputerChoice())});
+btnScissors.addEventListener("click", () => {playRound('Scissors',getComputerChoice())});
+
+// Announcement
+
+const divAnnouncements = document.querySelector("#announcements");

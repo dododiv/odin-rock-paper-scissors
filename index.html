@@ -4,8 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        div#buttons {
+            margin-top: 20%;
+        }
+    </style>
 </head>
 <body>
+    <div id="buttons">
+        <button id="rock">rock</button>
+        <button id="paper">paper</button>
+        <button id="scissors">scissors</button>
+    </div>
+    <div id="announcements">
+        <p></p>
+    </div>
+    <div id="scores">
+        <span id="human-score" style="align: left;">Lalala</span>
+        <span id="computer-score" style="align: right;">Blablabla</span>
+    </div>
     <script src="./rockPaperScissors.js"></script>
 </body>
 </html>
